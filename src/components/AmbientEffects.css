@@ -1,0 +1,130 @@
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ambient-particle {
+  position: absolute;
+  display: block;
+  opacity: 0;
+}
+
+/* Christmas: gentle falling snowflakes */
+.ambient-christmas .ambient-particle {
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 6px rgba(224, 242, 254, 0.6);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Cozy Autumn: softly drifting autumn leaves */
+.ambient-autumn .ambient-particle {
+  border-radius: 2px 60% 2px 60%;
+  background: rgba(224, 109, 43, 0.48);
+  animation-name: leafFall;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.ambient-autumn .ambient-particle:nth-child(3n) {
+  background: rgba(242, 185, 80, 0.45);
+}
+
+.ambient-autumn .ambient-particle:nth-child(3n + 1) {
+  background: rgba(192, 57, 43, 0.42);
+}
+
+/* Enchanted Forest: pulsing fireflies */
+.ambient-forest .ambient-particle {
+  border-radius: 50%;
+  background: rgba(253, 224, 71, 0.85);
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.7);
+  animation-name: fireflyFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Classic Magic: subtle twinkling stars */
+.ambient-magic .ambient-particle {
+  border-radius: 50%;
+  background: rgba(245, 184, 65, 0.65);
+  box-shadow: 0 0 8px rgba(217, 70, 122, 0.5);
+  animation-name: starTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(24px, 50vh, 0);
+  }
+  88% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(-18px, 105vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes leafFall {
+  0% {
+    transform: translate3d(0, -15px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(40px, 50vh, 0) rotate(180deg);
+  }
+  88% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(-25px, 105vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fireflyFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0.08;
+  }
+  50% {
+    transform: translate3d(14px, -20px, 0) scale(1.1);
+    opacity: 0.72;
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    transform: scale(0.5);
+    opacity: 0.06;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-layer {
+    display: none;
+  }
+}

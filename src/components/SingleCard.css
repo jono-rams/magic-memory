@@ -1,30 +1,76 @@
 .card {
   position: relative;
-}
-.card img {
   width: 100%;
-  display: block;
-  border: 2px solid #fff;
-  border-radius: 6px;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
 }
 
-/* front of card - the picture */
+.card:disabled {
+  cursor: default;
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--accent-secondary);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--card-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.card-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Front of card - the picture (exact original flip animation) */
 .card .front {
   transform: rotateY(90deg);
-  transition: all ease-in 0.2s;
-  position: absolute;
+  transition: transform ease-in 0.2s, border-color 0.2s ease-in,
+    box-shadow 0.2s ease-in;
+  transition-delay: 0s;
 }
-.flipped .front {
+
+.card.flipped .front {
   transform: rotateY(0deg);
   transition-delay: 0.2s;
 }
 
-/* back of card - cover */
+/* Back of card - cover (exact original flip animation) */
 .card .back {
-  transition: all ease-in 0.2s;
+  transform: rotateY(0deg);
+  transition: transform ease-in 0.2s, border-color 0.2s ease-in,
+    box-shadow 0.2s ease-in;
   transition-delay: 0.2s;
 }
-.flipped .back {
+
+.card.flipped .back {
   transform: rotateY(90deg);
   transition-delay: 0s;
+}
+
+.card:not(.flipped):not(:disabled):hover .back {
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+/* Subtle matched highlight */
+.card.matched .front {
+  border-color: var(--matched-border);
+  box-shadow: 0 0 12px var(--matched-glow);
 }
