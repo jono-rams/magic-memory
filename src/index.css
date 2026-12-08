@@ -1,12 +1,85 @@
-  
-@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&display=swap');
 
-/* base styles */
+/* Default theme tokens: Classic Magic (faithful to original #1b1523 / #c23866) */
+:root,
+body[data-theme='magic'] {
+  --bg-page: #1b1523;
+  --surface-bg: #251d30;
+  --surface-control: rgba(255, 255, 255, 0.06);
+  --text-primary: #ffffff;
+  --text-muted: #c8bdd6;
+  --border-subtle: rgba(255, 255, 255, 0.22);
+  --card-border: #ffffff;
+  --accent: #c23866;
+  --accent-secondary: #f5b841;
+  --accent-glow: rgba(245, 184, 65, 0.35);
+  --matched-border: #f5b841;
+  --matched-glow: rgba(245, 184, 65, 0.28);
+  --danger: #f87171;
+}
+
+body[data-theme='christmas'] {
+  --bg-page: #10241c;
+  --surface-bg: #173328;
+  --surface-control: rgba(255, 255, 255, 0.07);
+  --text-primary: #ffffff;
+  --text-muted: #c6ddd2;
+  --border-subtle: rgba(242, 201, 107, 0.32);
+  --card-border: #f7f4eb;
+  --accent: #c93343;
+  --accent-secondary: #f2c96b;
+  --accent-glow: rgba(242, 201, 107, 0.38);
+  --matched-border: #f2c96b;
+  --matched-glow: rgba(242, 201, 107, 0.32);
+  --danger: #fca5a5;
+}
+
+body[data-theme='autumn'] {
+  --bg-page: #221611;
+  --surface-bg: #302019;
+  --surface-control: rgba(255, 255, 255, 0.06);
+  --text-primary: #fff8f0;
+  --text-muted: #d9c3b4;
+  --border-subtle: rgba(242, 185, 80, 0.28);
+  --card-border: #f7e6d4;
+  --accent: #d96426;
+  --accent-secondary: #f2b950;
+  --accent-glow: rgba(242, 185, 80, 0.35);
+  --matched-border: #f2b950;
+  --matched-glow: rgba(242, 185, 80, 0.3);
+  --danger: #fca5a5;
+}
+
+body[data-theme='forest'] {
+  --bg-page: #0e1f22;
+  --surface-bg: #152d31;
+  --surface-control: rgba(255, 255, 255, 0.06);
+  --text-primary: #f2fdfb;
+  --text-muted: #b5d5d1;
+  --border-subtle: rgba(45, 212, 191, 0.28);
+  --card-border: #d9f7f2;
+  --accent: #0f9688;
+  --accent-secondary: #fde047;
+  --accent-glow: rgba(45, 212, 191, 0.35);
+  --matched-border: #2dd4bf;
+  --matched-glow: rgba(45, 212, 191, 0.32);
+  --danger: #fca5a5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* base styles (faithful to original Magic Match) */
 body {
   font-family: Raleway, sans-serif;
   margin: 0;
   font-size: 1.5em;
   text-align: center;
-  background: #1b1523;
-  color: #fff;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease-out, color 0.25s ease-out;
+  min-height: 100vh;
 }
