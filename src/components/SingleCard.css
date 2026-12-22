@@ -38,11 +38,11 @@
   display: block;
 }
 
-/* Front of card - the picture (exact original flip animation) */
+/* Front of card - the picture */
 .card .front {
   transform: rotateY(90deg);
-  transition: transform ease-in 0.2s, border-color 0.2s ease-in,
-    box-shadow 0.2s ease-in;
+  transition: transform ease-in 0.2s, border-color 0.2s ease-out,
+    box-shadow 0.2s ease-out, opacity 0.2s ease-out, filter 0.2s ease-out;
   transition-delay: 0s;
 }
 
@@ -51,11 +51,11 @@
   transition-delay: 0.2s;
 }
 
-/* Back of card - cover (exact original flip animation) */
+/* Back of card - cover */
 .card .back {
   transform: rotateY(0deg);
-  transition: transform ease-in 0.2s, border-color 0.2s ease-in,
-    box-shadow 0.2s ease-in;
+  transition: transform ease-in 0.2s, border-color 0.2s ease-out,
+    box-shadow 0.2s ease-out;
   transition-delay: 0.2s;
 }
 
@@ -69,8 +69,23 @@
   box-shadow: 0 0 12px var(--accent-glow);
 }
 
-/* Subtle matched highlight */
+/* Matched highlight */
 .card.matched .front {
   border-color: var(--matched-border);
   box-shadow: 0 0 12px var(--matched-glow);
+}
+
+/* Unmatched cards revealed after a loss */
+.card.revealed .front {
+  opacity: 0.58;
+  filter: saturate(0.45);
+  border-color: var(--border-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card .front,
+  .card .back {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+  }
 }

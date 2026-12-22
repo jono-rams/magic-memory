@@ -1,6 +1,7 @@
 {
-  "short_name": "Magic Memory",
-  "name": "Magic Memory Game",
+  "short_name": "Magic Match",
+  "name": "Magic Memory Card Matching Game",
+  "description": "Match pairs across four seasonal themes, four difficulty grids, Speedrun, Blitz, Move Limit, and the Daily Challenge.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +21,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#1b1523",
+  "background_color": "#1b1523"
 }
