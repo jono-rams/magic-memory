@@ -1,5 +1,6 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { formatTime } from '../utils/storage';
+import { createDailyShareText } from '../utils/deck';
 import './GameModal.css';
 
 /**
@@ -14,7 +15,9 @@ import './GameModal.css';
  * @param {number} props.elapsedSeconds - Elapsed seconds.
  * @param {number} props.timeRemaining - Remaining seconds in countdown mode.
  * @param {number} props.matchedPairs - Pairs matched so far.
+ * @param {number} props.maxStreak - Longest consecutive match streak in this run.
  * @param {boolean} props.isNewBest - Whether this run set a new personal best.
+ * @param {object|null} [props.dailySummary] - Daily Challenge metadata when in daily mode.
  * @param {() => void} props.onPlayAgain - Restart handler.
  * @param {(difficultyId: string) => void} props.onNextDifficulty - Advance difficulty handler.
  * @param {() => void} props.onClose - Close modal handler.
@@ -30,21 +33,33 @@ export default function GameModal({
   elapsedSeconds,
   timeRemaining,
   matchedPairs,
+  maxStreak,
   isNewBest,
+  dailySummary = null,
   onPlayAgain,
   onNextDifficulty,
   onClose,
 }) {
   const dialogRef = useRef(null);
+  const [shareState, setShareState] = useState('idle'); // 'idle' | 'copied' | 'error'
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
     if (status && !dialog.open) {
-      dialog.showModal();
+      setShareState('idle');
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
     } else if (!status && dialog.open) {
-      dialog.close();
+      if (typeof dialog.close === 'function') {
+        dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
     }
   }, [status]);
 
@@ -54,15 +69,42 @@ export default function GameModal({
     }
   };
 
+  const handleShare = async () => {
+    if (!dailySummary) return;
+    const text = createDailyShareText({
+      dateKey: dailySummary.dateKey,
+      turns: dailySummary.officialTurns,
+      maxStreak: dailySummary.officialMaxStreak,
+      dailyStreak: dailySummary.currentStreak,
+      gridLabel: difficulty.gridLabel,
+    });
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        setShareState('copied');
+      } else {
+        setShareState('error');
+      }
+    } catch {
+      setShareState('error');
+    }
+  };
+
   const isWin = status === 'won';
+  const isDaily = mode.id === 'daily';
   const heading = isWin
-    ? 'You Won!'
+    ? isDaily
+      ? 'Daily Complete!'
+      : 'You Won!'
     : lossReason === 'time'
       ? "Time's Up!"
       : 'Out of Moves!';
 
   const subtitle = isWin
-    ? `Cleared ${difficulty.label} (${difficulty.gridLabel}) in ${mode.label} mode.`
+    ? isDaily
+      ? `Solved today's ${difficulty.gridLabel} board (${dailySummary?.dateKey || ''}).`
+      : `Cleared ${difficulty.label} (${difficulty.gridLabel}) in ${mode.label} mode.`
     : `Matched ${matchedPairs} of ${difficulty.pairs} pairs on ${difficulty.label}.`;
 
   return (
@@ -79,8 +121,16 @@ export default function GameModal({
         <h2 className="game-modal-title">{heading}</h2>
         <p className="game-modal-subtitle">{subtitle}</p>
 
-        {isWin && isNewBest && (
+        {isWin && isNewBest && !isDaily && (
           <p className="game-modal-record">New Personal Best!</p>
+        )}
+
+        {isWin && isDaily && dailySummary && (
+          <p className="game-modal-record">
+            {dailySummary.isFirstCompletion
+              ? `Daily Streak: ${dailySummary.currentStreak} day${dailySummary.currentStreak === 1 ? '' : 's'}`
+              : `Practice replay (official: ${dailySummary.officialTurns} turns)`}
+          </p>
         )}
 
         <dl className="game-modal-stats">
@@ -106,6 +156,12 @@ export default function GameModal({
               <dd>{difficulty.moveLimit}</dd>
             </div>
           )}
+          {(maxStreak >= 2 || isDaily) && (
+            <div className="game-modal-stat">
+              <dt>Best Streak</dt>
+              <dd>{maxStreak}</dd>
+            </div>
+          )}
           <div className="game-modal-stat">
             <dt>Pairs</dt>
             <dd>
@@ -114,15 +170,26 @@ export default function GameModal({
           </div>
         </dl>
 
+        {shareState === 'error' && (
+          <p className="game-modal-note">
+            Clipboard unavailable in this browser.
+          </p>
+        )}
+
         <div className="game-modal-actions">
           <button
             type="button"
             className="btn btn-primary"
             onClick={onPlayAgain}
           >
-            Play Again
+            {isDaily ? 'Replay for Fun' : 'Play Again'}
           </button>
-          {isWin && nextDifficulty && (
+          {isWin && isDaily && dailySummary && (
+            <button type="button" className="btn" onClick={handleShare}>
+              {shareState === 'copied' ? 'Copied!' : 'Share Result'}
+            </button>
+          )}
+          {isWin && !isDaily && nextDifficulty && (
             <button
               type="button"
               className="btn"

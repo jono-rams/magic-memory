@@ -45,11 +45,13 @@ export const DIFFICULTIES = [
   },
 ];
 
+export const DAILY_DIFFICULTY_ID = 'medium';
+
 export const MODES = [
   {
     id: 'classic',
     label: 'Classic',
-    description: 'Relaxed matching at your own pace',
+    description: 'Relaxed matching with a brief starting peek',
   },
   {
     id: 'timed',
@@ -65,6 +67,11 @@ export const MODES = [
     id: 'moveLimit',
     label: 'Move Limit',
     description: 'Win within a fixed turn budget',
+  },
+  {
+    id: 'daily',
+    label: 'Daily Challenge',
+    description: 'One shared 4×4 board each day',
   },
 ];
 
