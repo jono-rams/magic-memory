@@ -6,7 +6,7 @@ Magic Memory is a single-page web card-matching game supporting 4 difficulty tie
 - **Frontend:** React 18 (`react-scripts` 5 / Create React App), plain CSS with `:root` / `body[data-theme]` CSS custom properties, `react-confetti` for win celebrations, Web Audio API for synthesized sound effects.
 - **Persistence:** Client-side `window.localStorage` (no backend database or authentication).
 - **Hosting & CI/CD:** Firebase Hosting (`magic-memory-41d0a`) with automated GitHub Actions workflows for PR previews (`preview` channel) and production deploys on `main` (`live` channel).
-- **Runtime:** Node.js 20 (matches CI).
+- **Runtime:** Node.js 22 (matches CI and `.nvmrc`).
 
 ## 2. Folder Map
 - `.github/workflows/firebase-hosting-merge.yml` — Builds and deploys to Firebase `live` channel on pushes to `main`.
